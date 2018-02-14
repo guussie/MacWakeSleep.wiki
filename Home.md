@@ -27,4 +27,53 @@ We will investigate the following approach:
 
 - the RPi will detect the proximity, then issue an appropriate command through an IR transmitter to wake up the Mac.
 
+# Putting the Mac to sleep
+
+Source: [putting a Mac to sleep through ssh](http://osxdaily.com/2012/03/14/remotely-sleep-mac/)
+
+The Raspberry Pi is on the same network as the Mac. Ideally, you want to create a fixed IP address for the Mac. There are other resources that deal with this question. We will assume here that we know the IP address of the Mac.
+
+We first log into the Mac:
+
+    ssh username@192.168.1.xx
+
+Then we put the machine to sleep:
+
+    osascript -e 'tell application "System Events" to sleep'
+
+Once this works, we want to make sure that we can automate this process and the most important step is to automate the login with the appropriate password.
+
+We need a helper application:
+
+    sudo apt-get install sshpass
+
+Now issue the command:
+
+    sshpass -p your_password ssh user@hostname
+
+Once this works, we can create a bash file that will automate the login and putting the Mac into sleep mode:
+
+    sudo nano put_mac_to_sleep.sh
+
+Enter the following text:
+
+    #!/bin/bash
+    # ------------------------------------------------------------------
+    # [Author] Title
+    #          Description
+    # ------------------------------------------------------------------
+    
+    sshpass -p your_password ssh user@hostname
+    osascript -e 'tell application "System Events" to sleep'
+
+Save and make the file executable:
+
+    sudo chmod +x put_mac_to_sleep.sh
+
+Run this script and check whether it work properly:
+
+    bash put_mac_to_sleep.sh
+
+
+
 
