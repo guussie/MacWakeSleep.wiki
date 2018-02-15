@@ -27,7 +27,7 @@ We will investigate the following approach:
 
 - the RPi will detect the proximity, then issue an appropriate command through an IR transmitter to wake up the Mac.
 
-# Putting the Mac to sleep
+### Putting the Mac to sleep
 
 Source: [putting a Mac to sleep through ssh](http://osxdaily.com/2012/03/14/remotely-sleep-mac/)
 
