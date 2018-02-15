@@ -204,3 +204,6 @@ Check the script by executing it. Make sure that you have soldered your IR diode
 
 So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
  
+
+Reference: [https://apple.stackexchange.com/questions/230801/unlocking-and-locking-mac-screen-via-ssh](https://apple.stackexchange.com/questions/230801/unlocking-and-locking-mac-screen-via-ssh)
+
