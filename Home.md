@@ -94,7 +94,7 @@ Run this script and check whether it works properly:
 
 Your Mac should now sleep.
 
-# Waking up the Mac
+### Waking up the Mac
 
 To control an IR device from the Raspberry Pi, we need to install LIRC:
 
