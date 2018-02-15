@@ -135,19 +135,19 @@ We are going to emulate an Apple remote control and we will specifically use the
 
 Copy the following text into the file:
 
-# Please make this file available to others
-# by sending it to <lirc@bartelmus.de>
-#
-# this config file was automatically generated
-# using lirc-0.9.0-pre1(default) on Sat Aug 27 19:12:42 2016
-#
-# contributed by
-#
-# brand:                       APPLE
-# model no. of remote control: white generic
-# devices being controlled by this remote:
-#
-
+    # Please make this file available to others
+    # by sending it to <lirc@bartelmus.de>
+    #
+    # this config file was automatically generated
+    # using lirc-0.9.0-pre1(default) on Sat Aug 27 19:12:42 2016
+    #
+    # contributed by
+    #
+    # brand:                       APPLE
+    # model no. of remote control: white generic
+    # devices being controlled by this remote:
+    #
+    
     begin remote
     
       name  /home/pi/lircd.conf
