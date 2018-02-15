@@ -51,7 +51,26 @@ Now issue the command:
 
     sshpass -p your_password ssh user@hostname
 
-Once this works, we can create a bash file that will automate the login and putting the Mac into sleep mode:
+Once this works, we can create a bash file that will automate the login and putting the Mac into sleep mode, but first we need to create a helper script on the target machine. On the target machine, open Terminal and create the helper script as follows:
+
+    nano sleepmac.sh
+
+Paste the following text into the file:
+
+    #!/bin/bash
+    osascript -e 'tell application "System Events" to sleep'
+
+Make the file executable by changing the permission as follows:
+
+    sudo chmod +x sleepmac.sh
+
+Now run the script to check whether the computer sleeps upon execution.
+
+    bash ./sleepmac.sh
+
+If you Mac sleeps upon execution, everything is OK.
+
+Now go back to the Raspberry Pi and create another script that will log into your Mac and execute the helper script:
 
     sudo nano put_mac_to_sleep.sh
 
@@ -63,17 +82,19 @@ Enter the following text:
     #          Description
     # ------------------------------------------------------------------
     
-    sshpass -p your_password ssh user@hostname
-    osascript -e 'tell application "System Events" to sleep'
+    sshpass -p your_password ssh user@hostname '/Users/your_user_name/sleepmac.sh'
 
 Save and make the file executable:
 
     sudo chmod +x put_mac_to_sleep.sh
 
-Run this script and check whether it work properly:
+Run this script and check whether it works properly:
 
     bash put_mac_to_sleep.sh
 
+Your Mac should now sleep.
 
+So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
+ 
 
 
