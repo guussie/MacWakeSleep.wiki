@@ -94,6 +94,10 @@ Run this script and check whether it works properly:
 
 Your Mac should now sleep.
 
+# Waking up the Mac
+
+[placeholder]
+
 So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
  
 
