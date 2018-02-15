@@ -129,8 +129,59 @@ Make sure the contents looks like this:
 
 ctrl-x, y, enter.
 
+We are going to emulate an Apple remote control and we will specifically use the Menu command, because it will wake up the computer but will not do anything else. We therefore need to create a lircd.conf file as follows:
+
+    sudo nano /etc/lirc/lircd.conf
+
+Copy the following text into the file:
+
+# Please make this file available to others
+# by sending it to <lirc@bartelmus.de>
+#
+# this config file was automatically generated
+# using lirc-0.9.0-pre1(default) on Sat Aug 27 19:12:42 2016
+#
+# contributed by
+#
+# brand:                       APPLE
+# model no. of remote control: white generic
+# devices being controlled by this remote:
+#
+
+    begin remote
+    
+      name  /home/pi/lircd.conf
+      bits            8
+      flags SPACE_ENC|CONST_LENGTH
+      eps            30
+      aeps          100
+    
+      header       9076  4454
+      one           644  1623
+      zero          644   489
+      ptrail        644
+      repeat       9084  2198
+      pre_data_bits   16
+      pre_data       0x77E1
+      post_data_bits  8
+      post_data      0x55
+      gap          108275
+      toggle_bit_mask 0x0
+    
+          begin codes
+              KEY_VOLUMEUP             0xD0
+              KEY_VOLUMEDOWN           0xB0
+              KEY_OK                   0xBA 0x20
+              KEY_PLAYPAUSE            0x7A 0x20
+              KEY_PREVIOUS             0x10
+              KEY_NEXT                 0xE0
+              KEY_MENU                 0x40
+          end codes
+    
+    end remote
+
+
 [placeholder]
 
 So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
  
-
