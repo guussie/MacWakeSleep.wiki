@@ -96,6 +96,12 @@ Your Mac should now sleep.
 
 # Waking up the Mac
 
+To control an IR device from the Raspberry Pi, we need to install LIRC:
+
+    sudo apt-get install LIRC
+
+
+
 [placeholder]
 
 So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
