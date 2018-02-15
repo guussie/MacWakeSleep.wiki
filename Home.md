@@ -98,13 +98,39 @@ Your Mac should now sleep.
 
 To control an IR device from the Raspberry Pi, we need to install LIRC:
 
-    sudo apt-get install LIRC
+    sudo apt-get install lirc
 
+Configure lirc:
 
+    sudo nano /boot/config.txt
+
+Add the following lines to the file:
+
+    dtoverlay=lirc-rpi
+    dtparam=gpio_in_pin=23
+    dtparam=gpio_out_pin=10
+
+ctrl-x, y, enter.
+
+Attention: in the latest Raspbian version you need to define both gpio pins, even if you don't use both. Failing to do so may result in unexpected behaviour.
+
+Change the pin numbers according to your hardware choices.
+
+Some more configuring:
+
+    sudo nano /etc/lirc/hardware.conf
+
+Make sure the contents looks like this:
+
+    LIRCD_ARGS="--uinput"
+    DRIVER="default"
+    DEVICE="/dev/lirc0"
+    MODULES=“lirc_rpi"
+
+ctrl-x, y, enter.
 
 [placeholder]
 
 So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
  
-
 
