@@ -180,8 +180,27 @@ Copy the following text into the file:
     
     end remote
 
+Now create a bash script that will wake up the Mac:
 
-[placeholder]
+    sudo nano wake_up_mac.sh
+
+Paste the following text:
+
+    #!/bin/bash
+    # ------------------------------------------------------------------
+    # [Author] Title
+    #          Description
+    # ------------------------------------------------------------------
+    
+    irsend SEND_ONCE LINN KEY_MENU
+
+Make the script executable:
+
+    sudo chmod +x wake_up_mac.sh
+
+Check the script by executing it. Make sure that you have soldered your IR diode correctly and that your pin configuration is correct. Also make sure to put the Mac to sleep first!
+
+    bash wake_up_mac.sh
 
 So now we can wake up and put to sleep the Mac. The next step will deal with the Bluetooth proximity and the triggering the execution of the bash script that we have created.
  
